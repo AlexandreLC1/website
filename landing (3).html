@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scène — Communication & Événementiel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f9f8f6;
+      --surface:  #ffffff;
+      --card:     #ffffff;
+      --border:   rgba(0,0,0,0.09);
+      --accent:   #e8500a;
+      --accent-d: rgba(232,80,10,0.08);
+      --accent-g: rgba(232,80,10,0.22);
+      --text:     #18181a;
+      --muted:    #9a9589;
+      --light:    #5c5852;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px; height: 66px;
+      background: rgba(249,248,246,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.25rem;
+      color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 34px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 9px 22px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 4px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      background: var(--accent); color: var(--bg);
+      box-shadow: 0 0 24px var(--accent-g);
+    }
+
+    /* ═══ HERO ═══ */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 140px 32px 100px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 500px;
+      background: radial-gradient(ellipse, rgba(232,80,10,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.7rem; font-family: 'Syne', sans-serif; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(255,107,53,0.3);
+      padding: 5px 16px; border-radius: 20px;
+      background: var(--accent-d); margin-bottom: 30px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.04em; color: var(--text);
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s 0.08s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      max-width: 560px; margin: 0 auto 44px;
+      color: var(--light); font-size: 1.05rem;
+      animation: fadeUp 0.5s 0.16s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.5s 0.24s ease both;
+    }
+    .btn-fill {
+      padding: 14px 34px;
+      background: var(--accent); color: var(--bg);
+      font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 4px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .btn-fill:hover { box-shadow: 0 0 30px var(--accent-g); transform: translateY(-2px); }
+    .btn-ghost {
+      padding: 14px 34px;
+      background: transparent; color: var(--text);
+      font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--border); border-radius: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: flex; gap: 0; margin-top: 80px;
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; background: var(--surface);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      animation: fadeUp 0.5s 0.32s ease both;
+    }
+    .hs {
+      padding: 24px 40px; border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .hs:last-child { border-right: none; }
+    .hs-num {
+      font-family: 'Syne', sans-serif; font-size: 1.7rem;
+      font-weight: 800; color: var(--text); display: block;
+    }
+    .hs-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+      animation: bob 2s 1s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ═══ SHARED SECTION ═══ */
+    .sec {
+      max-width: 1060px; margin: 0 auto;
+      padding: 110px 48px;
+    }
+    .sec + .sec { border-top: 1px solid var(--border); }
+    .sec-label {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
+    }
+    .sec-label::after { content:''; flex:1; height:1px; background: var(--border); }
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.02em; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .sec-title em { font-style: normal; color: var(--accent); }
+    .sec-desc { color: var(--light); max-width: 520px; font-size: 0.97rem; }
+
+    /* ═══ HOW IT WORKS ═══ */
+    #how .steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; margin-top: 60px;
+      background: var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .step {
+      background: var(--surface); padding: 40px 36px;
+      position: relative; overflow: hidden;
+      transition: background 0.25s;
+    }
+    .step:hover { background: #f5f3f0; }
+    .step::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-d), transparent);
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 0.65rem;
+      font-weight: 700; letter-spacing: 0.18em; color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .step-title {
+      font-family: 'Syne', sans-serif; font-size: 1.05rem;
+      font-weight: 700; color: var(--text); margin-bottom: 10px;
+    }
+    .step-desc { color: var(--light); font-size: 0.875rem; margin-bottom: 20px; }
+    .step-tag {
+      display: inline-block;
+      background: var(--accent-d); color: var(--accent);
+      border: 1px solid rgba(255,107,53,0.2);
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+    }
+
+    /* ═══ SERVICES ═══ */
+    #services .serv-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 16px; margin-top: 60px;
+    }
+    .serv-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 34px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .serv-card:hover { border-color: rgba(232,80,10,0.25); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .serv-icon { font-size: 1.6rem; margin-bottom: 16px; }
+    .serv-title {
+      font-family: 'Syne', sans-serif; font-size: 1rem;
+      font-weight: 700; color: var(--text); margin-bottom: 8px;
+    }
+    .serv-desc { color: var(--light); font-size: 0.875rem; margin-bottom: 16px; }
+    .serv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stag {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--light); border-radius: 4px; padding: 3px 10px;
+      font-size: 0.7rem;
+    }
+
+    /* ═══ ABOUT ═══ */
+    #about .about-wrap {
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 60px; margin-top: 60px; align-items: start;
+    }
+    .about-photo {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f0ede8;
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 12px;
+    }
+    .about-initials {
+      font-family: 'Syne', sans-serif; font-size: 3rem;
+      font-weight: 800; color: var(--accent);
+    }
+    .about-photo-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-name {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem;
+      font-weight: 800; color: var(--text); margin-bottom: 4px;
+    }
+    .about-role { font-size: 0.82rem; color: var(--accent); margin-bottom: 20px; }
+    .about-bio { color: var(--light); font-size: 0.93rem; margin-bottom: 28px; }
+
+    .about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+    .about-col-title {
+      font-family: 'Syne', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px;
+    }
+    .lang-list { display: flex; flex-direction: column; gap: 6px; }
+    .lang-row-item { font-size: 0.84rem; color: var(--light); }
+    .lang-row-item span { color: var(--muted); font-size: 0.78rem; margin-left: 6px; }
+
+    .exp-mini-list { display: flex; flex-direction: column; gap: 10px; }
+    .exp-mini {
+      background: #f5f3f0; border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 16px;
+    }
+    .exp-mini-role { font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .exp-mini-where { font-size: 0.73rem; color: var(--muted); }
+
+    .skills-wrap { margin-top: 20px; }
+    .skills-title {
+      font-family: 'Syne', sans-serif; font-size: 0.62rem;
+      font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--light); border-radius: 4px; padding: 5px 12px; font-size: 0.76rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    .edu-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    .edu-item {
+      display: flex; align-items: center; gap: 14px;
+      background: #f5f3f0; border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .edu-icon {
+      width: 34px; height: 34px; border-radius: 7px;
+      background: var(--accent-d); border: 1px solid rgba(232,80,10,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .edu-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .edu-sub { font-size: 0.73rem; color: var(--muted); }
+
+    /* ═══ CONTACT ═══ */
+    #contact {
+      text-align: center;
+      background: #f0ede8;
+      border-top: 1px solid var(--border);
+    }
+    #contact .sec { text-align: left; }
+    #contact .sec-title { text-align: left; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 60px; margin-top: 60px; align-items: start;
+    }
+    .contact-lead {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .contact-lead em { color: var(--accent); font-style: normal; }
+    .contact-body { color: var(--light); font-size: 0.9rem; margin-bottom: 32px; }
+    .contact-info-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-top: 1px solid var(--border);
+      font-size: 0.85rem; color: var(--light);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .contact-info-row:hover { color: var(--accent); }
+    .cir-icon { color: var(--accent); font-size: 0.9rem; }
+    .cir-arrow { margin-left: auto; font-size: 0.7rem; color: var(--muted); }
+
+    .form-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    }
+    .form-box iframe { width: 100%; height: 520px; border: none; display: block; }
+    .form-placeholder {
+      padding: 52px 40px; text-align: center;
+    }
+    .fp-icon { font-size: 2rem; margin-bottom: 16px; }
+    .form-placeholder h4 {
+      font-family: 'Syne', sans-serif; font-size: 1.05rem;
+      font-weight: 700; color: #fff; margin-bottom: 8px;
+    }
+    .form-placeholder p { color: var(--light); font-size: 0.85rem; margin-bottom: 6px; }
+    .form-placeholder code {
+      display: block; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px 14px; font-size: 0.73rem; color: var(--accent);
+      margin: 16px 0 22px; text-align: left;
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 64px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+      background: var(--surface);
+    }
+    .footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--text); font-size: 0.95rem; }
+    .footer-brand span { color: var(--accent); }
+    .footer-links { display: flex; gap: 0; list-style: none; }
+    .footer-links li { border-right: 1px solid var(--border); }
+    .footer-links li:last-child { border-right: none; }
+    .footer-links a { color: var(--muted); text-decoration: none; padding: 0 20px; transition: color 0.2s; font-size: 0.82rem; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ═══ CONTACT FORM ═══ */
+    .contact-form { display: flex; flex-direction: column; }
+    .form-header {
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-header-label {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--text); margin-bottom: 3px;
+    }
+    .form-header-sub { font-size: 0.8rem; color: var(--muted); }
+    .form-body { padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      color: var(--text); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-d);
+    }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-btn {
+      width: 100%; padding: 14px;
+      background: var(--accent); color: #fff;
+      font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: none; border-radius: 8px; cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      margin-top: 4px;
+    }
+    .form-btn:hover { background: #c94008; transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-g); }
+    .form-btn.sent { background: #2d7a52; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .sec { padding: 72px 24px; }
+      #how .steps, #services .serv-grid { grid-template-columns: 1fr; }
+      #about .about-wrap { grid-template-columns: 1fr; }
+      .about-cols { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; border-radius: 0; border: none; background: transparent; gap: 16px; justify-content: center; }
+      .hs { border: 1px solid var(--border); border-radius: 10px; padding: 18px 28px; }
+      footer { flex-direction: column; gap: 16px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#hero">Scène<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Nous contacter →</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-eyebrow">Communication · Événementiel · Paris</div>
+  <h1 class="hero-title">
+    LÀ OÙ LES<br/><em>IDÉES</em><br/>PRENNENT VIE.
+  </h1>
+  <p class="hero-sub">
+    Scène connecte les marques et entreprises avec des événements qui marquent les esprits.
+    Stratégie, création de contenus, coordination — tout sous un même toit.
+  </p>
+  <div class="hero-btns">
+    <a class="btn-fill" href="#contact">Lancer un projet →</a>
+    <a class="btn-ghost" href="#how">Comment ça marche</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><span class="hs-num">3+</span><span class="hs-label">Expériences terrain</span></div>
+    <div class="hs"><span class="hs-num">3</span><span class="hs-label">Langues parlées</span></div>
+    <div class="hs"><span class="hs-num">ICN</span><span class="hs-label">Business School</span></div>
+    <div class="hs"><span class="hs-num">48h</span><span class="hs-label">Délai de réponse</span></div>
+  </div>
+  <div class="scroll-hint">↓ Scroll</div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="sec">
+    <div class="sec-label reveal">Comment ça marche</div>
+    <h2 class="sec-title reveal">TROIS ÉTAPES POUR<br/>VOTRE <em>PROCHAIN ÉVÉNEMENT.</em></h2>
+    <p class="sec-desc reveal">Pas d'improvisation. Une méthode claire qui combine créativité, rigueur et coordination pour que chaque projet soit une réussite.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Définissez votre objectif</div>
+        <p class="step-desc">Dites-nous votre secteur, votre cible et vos ambitions. On analyse votre besoin et on construit une stratégie de communication sur mesure en quelques jours — sans jargon inutile.</p>
+        <span class="step-tag">Stratégie & Brief</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">On crée les contenus</div>
+        <p class="step-desc">Flyers, vidéos promotionnelles, posts réseaux sociaux, supports de présentation — on produit tout ce qu'il faut pour que votre message soit percutant et cohérent.</p>
+        <span class="step-tag">Production Créative</span>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">On coordonne & on délivre</div>
+        <p class="step-desc">De la préparation à l'après-événement, on gère les plannings, les prestataires et la logistique. Vous vous concentrez sur votre cœur de métier, on s'occupe du reste.</p>
+        <span class="step-tag">Coordination & Livraison</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" style="border-top: 1px solid var(--border); background: #f0ede8;">
+  <div class="sec">
+    <div class="sec-label reveal">Services</div>
+    <h2 class="sec-title reveal">CE QU'ON FAIT<br/><em>VRAIMENT BIEN.</em></h2>
+    <p class="sec-desc reveal">De la conception créative à la coordination logistique, on couvre l'ensemble de vos besoins en communication événementielle.</p>
+    <div class="serv-grid">
+      <div class="serv-card reveal">
+        <div class="serv-icon">🎨</div>
+        <div class="serv-title">Création de Contenus</div>
+        <p class="serv-desc">Flyers, affiches, vidéos promotionnelles, motion design. Des visuels qui parlent à votre audience et renforcent votre image de marque.</p>
+        <div class="serv-tags">
+          <span class="stag">Canva</span><span class="stag">Vidéo</span><span class="stag">Flyers</span><span class="stag">Affiches</span>
+        </div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">📣</div>
+        <div class="serv-title">Communication Digitale</div>
+        <p class="serv-desc">Stratégie réseaux sociaux, planning éditorial, rédaction de contenus. On construit votre présence digitale avant, pendant et après l'événement.</p>
+        <div class="serv-tags">
+          <span class="stag">Instagram</span><span class="stag">LinkedIn</span><span class="stag">Planning</span><span class="stag">Rédaction</span>
+        </div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🗂️</div>
+        <div class="serv-title">Coordination Événementielle</div>
+        <p class="serv-desc">Gestion de projet de A à Z : plannings, prestataires, logistique, contrôle qualité. Chaque détail est anticipé pour que votre événement se déroule sans accroc.</p>
+        <div class="serv-tags">
+          <span class="stag">Gestion de projet</span><span class="stag">Logistique</span><span class="stag">Planning</span>
+        </div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🤝</div>
+        <div class="serv-title">Relations & Communication</div>
+        <p class="serv-desc">Relation client, relation presse, supports institutionnels. On vous aide à structurer votre message et à le diffuser aux bons interlocuteurs.</p>
+        <div class="serv-tags">
+          <span class="stag">Relation client</span><span class="stag">Presse</span><span class="stag">Institutionnel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" style="border-top: 1px solid var(--border);">
+  <div class="sec">
+    <div class="sec-label reveal">Qui sommes-nous</div>
+    <h2 class="sec-title reveal">CONSTRUIT PAR<br/>QUELQU'UN <em>DE TERRAIN.</em></h2>
+    <div class="about-wrap">
+
+      <div class="reveal">
+        <div class="about-photo">
+          <div class="about-initials">ALC</div>
+          <div class="about-photo-sub">Alexandre Léon-Coste</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="about-name">Alexandre Léon-Coste</div>
+        <div class="about-role">Fondateur · Communication & Événementiel</div>
+        <p class="about-bio">
+          Étudiant en Bachelor Management à l'ICN Business School (Paris La Défense),
+          j'ai fondé Scène pour mettre mes compétences en création de contenus, coordination de projets
+          et communication digitale au service des entreprises et des organisateurs d'événements.
+          <br/><br/>
+          Passé par Heracles Conseil, M&M Coaching et engagé dans le milieu associatif avec Andresy FC,
+          j'ai appris à livrer des résultats concrets dans des environnements exigeants.
+          Organisé, créatif, rigoureux — je m'investis à 100% dans chaque projet.
+        </p>
+
+        <div class="about-cols">
+          <div>
+            <div class="about-col-title">Langues</div>
+            <div class="lang-list">
+              <div class="lang-row-item">🇫🇷 Français <span>— Langue maternelle</span></div>
+              <div class="lang-row-item">🇬🇧 Anglais <span>— Niveau B2</span></div>
+              <div class="lang-row-item">🇪🇸 Espagnol <span>— Intermédiaire</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="about-col-title">Expériences</div>
+            <div class="exp-mini-list">
+              <div class="exp-mini">
+                <div class="exp-mini-role">Stagiaire Communication</div>
+                <div class="exp-mini-where">Heracles Conseil · Mai–Juil. 2025</div>
+              </div>
+              <div class="exp-mini">
+                <div class="exp-mini-role">Stagiaire Marketing</div>
+                <div class="exp-mini-where">M&M Coaching · 2022</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-wrap">
+          <div class="skills-title">Compétences clés</div>
+          <div class="skills-tags">
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">Création de contenus</span>
+            <span class="skill-tag">Réseaux sociaux</span>
+            <span class="skill-tag">Gestion de projet</span>
+            <span class="skill-tag">Pack Office</span>
+            <span class="skill-tag">Coordination</span>
+            <span class="skill-tag">Relation client</span>
+            <span class="skill-tag">ChatGPT</span>
+          </div>
+        </div>
+
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="edu-icon">🎓</div>
+            <div>
+              <div class="edu-name">ICN Business School</div>
+              <div class="edu-sub">Bachelor Management · 2024–2027 · Paris La Défense</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-icon">🌍</div>
+            <div>
+              <div class="edu-name">MOOC ONU — Changement Climatique</div>
+              <div class="edu-sub">UNCC:e-Learn · 2025 · En ligne</div>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-icon">⚽</div>
+            <div>
+              <div class="edu-name">Handball & Football — 6 ans</div>
+              <div class="edu-sub">Discipline · Esprit d'équipe · Résilience</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="sec">
+    <div class="sec-label reveal">Contact</div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2 class="contact-lead">PRÊT À DONNER<br/>VIE À VOTRE<br/><em>PROCHAIN PROJET ?</em></h2>
+        <p class="contact-body">
+          Dites-nous en plus sur votre événement ou besoin en communication.
+          On vous répond sous 48h avec une première proposition concrète — sans bullshit.
+        </p>
+        <a class="contact-info-row" href="mailto:alexandre.leoncoste@gmail.com">
+          <span class="cir-icon">✉</span> alexandre.leoncoste@gmail.com <span class="cir-arrow">→</span>
+        </a>
+        <a class="contact-info-row" href="tel:+33652058404">
+          <span class="cir-icon">☎</span> +33 6 52 05 84 04 <span class="cir-arrow">→</span>
+        </a>
+        <a class="contact-info-row" href="https://www.linkedin.com/in/alexandre-leon-coste" target="_blank">
+          <span class="cir-icon">in</span> linkedin.com/in/alexandre-leon-coste <span class="cir-arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="form-box reveal">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-header">
+            <div class="form-header-label">Démarrer un projet</div>
+            <p class="form-header-sub">On vous répond sous 48h.</p>
+          </div>
+          <div class="form-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Prénom & Nom</label>
+                <input type="text" placeholder="Jean Dupont" required/>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="jean@entreprise.fr" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Entreprise / Organisation</label>
+              <input type="text" placeholder="Nom de votre structure"/>
+            </div>
+            <div class="form-group">
+              <label>Type de besoin</label>
+              <select required>
+                <option value="" disabled selected>Sélectionnez…</option>
+                <option>Création de contenus (flyers, vidéos…)</option>
+                <option>Communication digitale & réseaux sociaux</option>
+                <option>Coordination événementielle</option>
+                <option>Stratégie de communication</option>
+                <option>Autre / Je ne sais pas encore</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Décrivez votre projet</label>
+              <textarea rows="4" placeholder="Parlez-nous de votre événement, vos objectifs, votre calendrier…" required></textarea>
+            </div>
+            <button type="submit" class="form-btn">
+              <span class="form-btn-text">Envoyer ma demande →</span>
+              <span class="form-btn-sent" style="display:none">✓ Message envoyé !</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span class="footer-brand">Scène<span>.</span></span>
+  <ul class="footer-links">
+    <li><a href="mailto:alexandre.leoncoste@gmail.com">alexandre.leoncoste@gmail.com</a></li>
+    <li><a href="tel:+33652058404">+33 6 52 05 84 04</a></li>
+    <li><a href="https://www.linkedin.com/in/alexandre-leon-coste" target="_blank">LinkedIn</a></li>
+  </ul>
+  <span>© 2026 Scène — Paris</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    const textEl = btn.querySelector('.form-btn-text');
+    const sentEl = btn.querySelector('.form-btn-sent');
+    btn.classList.add('sent');
+    textEl.style.display = 'none';
+    sentEl.style.display = 'inline';
+    // Pour envoyer vers un vrai backend ou Formspree, remplace l'action du form :
+    // <form action="https://formspree.io/f/XXXXXXXX" method="POST">
+    setTimeout(() => {
+      e.target.reset();
+      btn.classList.remove('sent');
+      textEl.style.display = 'inline';
+      sentEl.style.display = 'none';
+    }, 3500);
+  }
+</script>
+</body>
+</html>
